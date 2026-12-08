@@ -867,6 +867,7 @@ body {
 }
 .whatsapp-btn { background: #25D366; }
 .telegram-btn  { background: #229ED9; }
+.linkedin-btn  { background: #0A66C2; }
 
 @media (max-width: 700px) {
   .contact-btns { bottom: 16px; right: 14px; }
@@ -1084,19 +1085,3 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-/* =============================================
-   WHATSAPP FLOATING BUTON
-   ============================================= */
-.wa-float {
-  position: fixed; bottom: 22px; right: 22px; z-index: 999;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: #25D366; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.35); text-decoration: none;
-  transition: transform 0.2s;
-}
-.wa-float:hover { transform: scale(1.08); }
-.wa-float i { font-size: 28px; color: #fff; }
-@media (max-width: 600px) {
-  .wa-float { width: 50px; height: 50px; bottom: 16px; right: 16px; }
-  .wa-float i { font-size: 24px; }
-}
