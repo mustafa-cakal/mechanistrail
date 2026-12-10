@@ -582,6 +582,33 @@ function calcTorque() {
 }
 
 /* =============================================
+   FIRÇASIZ MOTOR (BLDC)
+   ============================================= */
+function calcBrushless() {
+  var kv  = parseFloat(document.getElementById('bl-kv').value)  || 0;
+  var u   = parseFloat(document.getElementById('bl-u').value)   || 0;
+  var i   = parseFloat(document.getElementById('bl-i').value)   || 0;
+  var p   = parseFloat(document.getElementById('bl-p').value)   || 1;
+  var eff = (parseFloat(document.getElementById('bl-eff').value) || 0) / 100;
+
+  var n0    = kv * u;                          // rpm (yüksüz devir)
+  var kt    = kv > 0 ? 9.5488 / kv : 0;         // N·m/A
+  var T     = kt * i;                          // N·m
+  var fe    = (n0 * p) / 60;                   // Hz
+  var omega = (2 * Math.PI * n0) / 60;          // rad/s
+  var pmek  = T * omega;                        // W
+  var pout  = pmek * eff;                        // W
+
+  function f2(n){ return isNaN(n)||!isFinite(n) ? '—' : n.toFixed(2); }
+  setText('bl-r-n0',     f2(n0) + ' rpm');
+  setText('bl-r-torque', f2(T) + ' N·m');
+  setText('bl-r-kt',     f2(kt) + ' N·m/A');
+  setText('bl-r-fe',     f2(fe) + ' Hz');
+  setText('bl-r-pmek',   f2(pmek) + ' W');
+  setText('bl-r-pout',   f2(pout) + ' W');
+}
+
+/* =============================================
    ATAlet MOMENTİ
    ============================================= */
 function calcInertia() {
@@ -735,7 +762,7 @@ function calcBolt() {
 
 /* openTool güncelle — yeni araçları ekle */
 function openTool(tool) {
-  var allPanels = ['weight','converter','torque','inertia','beam','thermal','bolt'];
+  var allPanels = ['weight','converter','torque','brushless','inertia','beam','thermal','bolt'];
   document.getElementById('tool-selector').style.display = 'none';
   allPanels.forEach(function(t){
     var el=document.getElementById('panel-'+t); if(el) el.style.display='none';
@@ -745,6 +772,7 @@ function openTool(tool) {
   if(tool==='weight')   { setTimeout(doCalc,50); }
   if(tool==='converter'){ convAll(); }
   if(tool==='torque')   { calcTorque(); }
+  if(tool==='brushless'){ calcBrushless(); }
   if(tool==='inertia')  { calcInertia(); }
   if(tool==='beam')     { calcBeam(); }
   if(tool==='thermal')  { calcThermal(); }
@@ -756,7 +784,7 @@ function openTool(tool) {
 }
 
 function closeTool() {
-  var allPanels = ['weight','converter','torque','inertia','beam','thermal','bolt'];
+  var allPanels = ['weight','converter','torque','brushless','inertia','beam','thermal','bolt'];
   allPanels.forEach(function(t){
     var el=document.getElementById('panel-'+t); if(el) el.style.display='none';
   });
@@ -774,8 +802,8 @@ var translations = {
     nav_home:    "Ana Sayfa",
     nav_eng:     "Mühendislik Hizmetleri",
     nav_svc:     "Hizmetler",
-    nav_calc:    "🔧 Hesaplayıcılar ▾",
-    nav_tmpl:    "📄 Şablonlar",
+    nav_calc:    "<i class=\"ti ti-calculator\" aria-hidden=\"true\"></i> Hesaplayıcılar ▾",
+    nav_tmpl:    "<i class=\"ti ti-file-text\" aria-hidden=\"true\"></i> Şablonlar",
     nav_proj:    "Projeler",
     nav_about:   "Hakkımızda",
     nav_contact: "İletişim",
@@ -848,7 +876,9 @@ var translations = {
     tool_conv_title:   "Birim Dönüştürücü",
     tool_conv_desc:    "Uzunluk, kütle, hacim, basınç, sıcaklık ve daha fazlasını dönüştürün.",
     tool_torque_title: "Motor Torku",
+    tool_brushless_title: "Fırçasız Motor (BLDC)",
     tool_torque_desc:  "Güç, devir ve tork arasındaki ilişkiyi hesaplayın.",
+    tool_brushless_desc: "KV değeri, gerilim ve akımdan devir, tork ve güç hesaplayın.",
     tool_inertia_title:"Atalet Momenti",
     tool_inertia_desc: "Kesit atalet momenti ve mukavemet modülü hesabı.",
     tool_beam_title:   "Kiriş Analizi",
@@ -952,8 +982,8 @@ var translations = {
     nav_home:    "Home",
     nav_eng:     "Engineering Services",
     nav_svc:     "Services",
-    nav_calc:    "🔧 Calculators ▾",
-    nav_tmpl:    "📄 Templates",
+    nav_calc:    "<i class=\"ti ti-calculator\" aria-hidden=\"true\"></i> Calculators ▾",
+    nav_tmpl:    "<i class=\"ti ti-file-text\" aria-hidden=\"true\"></i> Templates",
     nav_proj:    "Projects",
     nav_about:   "About Us",
     nav_contact: "Contact",
@@ -1026,7 +1056,9 @@ var translations = {
     tool_conv_title:   "Unit Converter",
     tool_conv_desc:    "Convert length, mass, volume, pressure, temperature and more.",
     tool_torque_title: "Motor Torque",
+    tool_brushless_title: "Brushless Motor (BLDC)",
     tool_torque_desc:  "Calculate the relationship between power, speed and torque.",
+    tool_brushless_desc: "Calculate speed, torque and power from KV rating, voltage and current.",
     tool_inertia_title:"Moment of Inertia",
     tool_inertia_desc: "Calculate cross-section moment of inertia and section modulus.",
     tool_beam_title:   "Beam Analysis",
@@ -1234,7 +1266,7 @@ document.addEventListener('DOMContentLoaded', function() {
   renderProjects(); initSlider(); initGallery();
   initCounters(); initRevealAnimations();
   var validPages = ['home','engineering','services','calc','templates','projects','about','contact'];
-  var validTools = ['weight','converter','torque','inertia','beam','thermal','bolt'];
+  var validTools = ['weight','converter','torque','brushless','inertia','beam','thermal','bolt'];
 
   /* URL hash varsa o sayfayı aç, yoksa ana sayfa */
   var hash = window.location.hash.replace('#','');
