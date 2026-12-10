@@ -6,7 +6,7 @@
    BÖLÜM 1: GALERİ RESİMLERİ
    ============================================= */
 const galleryPhotos = [
-  { src: "konveyor_placeholder.webp", caption: "Mechanistrail — Mühendislik Projelerimizden" },
+  { src: "konveyor-calisir-halde.webp", caption: "Mechanistrail — Mühendislik Projelerimizden" },
   { src: "lokomotif_2.webp", caption: "Mechanistrail — Mühendislik Projelerimizden" },
   { src: "sensor_pcb_placeholder.webp", caption: "Mechanistrail — Mühendislik Projelerimizden" },
   { src: "lokomotif_4.webp", caption: "Mechanistrail — Mühendislik Projelerimizden" },
@@ -28,7 +28,7 @@ const GALLERY_INTERVAL = 10000;
    ============================================= */
 const projects = {
   tr: [
-    { title:"Endüstriyel Konveyör Sistemi", desc:"Mekanik tasarım, PLC yazılımı ve termal analiz.", img:"konveyor_placeholder.webp", icon:"ti-robot", iconColor:"#378ADD", iconBg:"rgba(24,95,165,0.1)", tags:["Mekanik","PLC","Termal"], link:"konveyor-sistemi.html" },
+    { title:"Endüstriyel Konveyör Sistemi", desc:"Mekanik tasarım, PLC yazılımı ve termal analiz.", img:"konveyor-calisir-halde.webp", icon:"ti-robot", iconColor:"#378ADD", iconBg:"rgba(24,95,165,0.1)", tags:["Mekanik","PLC","Termal"], link:"konveyor-sistemi.html" },
     { title:"HVAC Akış Optimizasyonu", desc:"CFD simülasyonu ile enerji verimliliği %23 artırıldı.", img:"lokomotif_2.webp", icon:"ti-wind", iconColor:"#EF9F27", iconBg:"rgba(186,117,23,0.1)", tags:["CFD","HVAC","Akış"], link:"hvac-akis-optimizasyonu.html" },
     { title:"Akıllı Sensör PCB Kartı", desc:"Çok katmanlı PCB tasarımı ve gömülü yazılım.", img:"sensor_pcb_placeholder.webp", icon:"ti-cpu", iconColor:"#5DCAA5", iconBg:"rgba(29,158,117,0.1)", tags:["PCB","IoT","Yazılım"], link:"akilli-sensor-pcb.html" },
     { title:"Soğutma Termal Analizi", desc:"Yüksek güçlü elektronik soğutma sistemi simülasyonu.", img:"lokomotif_4.webp", icon:"ti-ripple", iconColor:"#AFA9EC", iconBg:"rgba(127,119,221,0.1)", tags:["Termal","FEA","Soğutma"], link:"sogutma-termal-analiz.html" },
@@ -42,7 +42,7 @@ const projects = {
     { title:"Aydınlatma Direği Tasarımı", desc:"Belediyeler ve şirketler için kuruma özel aydınlatma direği tasarımı — özgün form, yapısal analiz ve marka kimliğiyle uyumlu çözümler.", img:"aydınlatma-direk2.webp", icon:"ti-bulb", iconColor:"#f59e0b", iconBg:"rgba(245,158,11,0.1)", tags:["Kentsel Tasarım","Belediye","Kurumsal"], link:"aydinlatma-diregi.html" },
   ],
   en: [
-    { title:"Industrial Conveyor System", desc:"Mechanical design, PLC software and thermal analysis.", img:"konveyor_placeholder.webp", icon:"ti-robot", iconColor:"#378ADD", iconBg:"rgba(24,95,165,0.1)", tags:["Mechanical","PLC","Thermal"], link:"konveyor-sistemi.html" },
+    { title:"Industrial Conveyor System", desc:"Mechanical design, PLC software and thermal analysis.", img:"konveyor-calisir-halde.webp", icon:"ti-robot", iconColor:"#378ADD", iconBg:"rgba(24,95,165,0.1)", tags:["Mechanical","PLC","Thermal"], link:"konveyor-sistemi.html" },
     { title:"HVAC Flow Optimization", desc:"Energy efficiency increased by 23% with CFD simulation.", img:"lokomotif_2.webp", icon:"ti-wind", iconColor:"#EF9F27", iconBg:"rgba(186,117,23,0.1)", tags:["CFD","HVAC","Flow"], link:"hvac-akis-optimizasyonu.html" },
     { title:"Smart Sensor PCB Board", desc:"Multi-layer PCB design and embedded software.", img:"sensor_pcb_placeholder.webp", icon:"ti-cpu", iconColor:"#5DCAA5", iconBg:"rgba(29,158,117,0.1)", tags:["PCB","IoT","Software"], link:"akilli-sensor-pcb.html" },
     { title:"Cooling Thermal Analysis", desc:"High-power electronics cooling system simulation.", img:"lokomotif_4.webp", icon:"ti-ripple", iconColor:"#AFA9EC", iconBg:"rgba(127,119,221,0.1)", tags:["Thermal","FEA","Cooling"], link:"sogutma-termal-analiz.html" },
