@@ -124,13 +124,14 @@
     <div class="nav-dropdown">
       <button class="nav-btn" id="nb-calc" onclick="showPage('calc');closeMenu()" data-i18n="nav_calc"><i class="ti ti-calculator" aria-hidden="true"></i> Hesaplayıcılar ▾</button>
       <div class="nav-dropdown-menu">
-        <a onclick="showPage('calc');openTool('weight');closeMenu()">⚖️ Hacim & Ağırlık</a>
-        <a onclick="showPage('calc');openTool('converter');closeMenu()">🔄 Birim Dönüştürücü</a>
+        <a onclick="showPage('calc');openTool('weight');closeMenu()"><i class="ti ti-box" aria-hidden="true"></i> Hacim & Ağırlık</a>
+        <a onclick="showPage('calc');openTool('converter');closeMenu()"><i class="ti ti-transform" aria-hidden="true"></i> Birim Dönüştürücü</a>
         <a onclick="showPage('calc');openTool('torque');closeMenu()"><i class="ti ti-settings" aria-hidden="true"></i> Motor Torku</a>
+        <a onclick="showPage('calc');openTool('brushless');closeMenu()"><i class="ti ti-bolt" aria-hidden="true"></i> Fırçasız Motor</a>
         <a onclick="showPage('calc');openTool('inertia');closeMenu()"><i class="ti ti-ruler-2" aria-hidden="true"></i> Atalet Momenti</a>
-        <a onclick="showPage('calc');openTool('beam');closeMenu()">💪 Kiriş Analizi</a>
-        <a onclick="showPage('calc');openTool('thermal');closeMenu()">🌡️ Isıl Genleşme</a>
-        <a onclick="showPage('calc');openTool('bolt');closeMenu()">🔩 Vida & Cıvata</a>
+        <a onclick="showPage('calc');openTool('beam');closeMenu()"><i class="ti ti-arrows-vertical" aria-hidden="true"></i> Kiriş Analizi</a>
+        <a onclick="showPage('calc');openTool('thermal');closeMenu()"><i class="ti ti-temperature" aria-hidden="true"></i> Isıl Genleşme</a>
+        <a onclick="showPage('calc');openTool('bolt');closeMenu()"><i class="ti ti-nut" aria-hidden="true"></i> Vida & Cıvata</a>
       </div>
     </div>
     <button class="nav-btn" id="nb-templates" onclick="showPage('templates');closeMenu()" data-i18n="nav_tmpl"><i class="ti ti-file-text" aria-hidden="true"></i> Şablonlar</button>
@@ -452,43 +453,49 @@
       <p class="sec-sub" data-i18n="sec_calc_desc">Kullanmak istediğiniz hesaplayıcıyı seçin.</p>
       <div class="tool-cards">
         <div class="tool-card" onclick="openTool('weight')">
-          <div class="tool-card-icon">⚖️</div>
+          <div class="tool-card-icon"><i class="ti ti-box" aria-hidden="true"></i></div>
           <h3 data-i18n="tool_weight_title">Hacim & Ağırlık</h3>
           <p data-i18n="tool_weight_desc">Geometri ve malzeme seçerek hacim, ağırlık ve yüzey alanı hesaplayın.</p>
           <div class="tool-card-tags"><span>Blok</span><span>Silindir</span><span>Boru</span><span>Profil</span></div>
         </div>
         <div class="tool-card" onclick="openTool('converter')">
-          <div class="tool-card-icon">🔄</div>
+          <div class="tool-card-icon"><i class="ti ti-transform" aria-hidden="true"></i></div>
           <h3 data-i18n="tool_conv_title">Birim Dönüştürücü</h3>
           <p data-i18n="tool_conv_desc">Uzunluk, kütle, hacim, basınç, sıcaklık ve daha fazlasını dönüştürün.</p>
           <div class="tool-card-tags"><span>Uzunluk</span><span>Kütle</span><span>Hacim</span><span>Basınç</span></div>
         </div>
         <div class="tool-card" onclick="openTool('torque')">
-          <div class="tool-card-icon">⚙️</div>
+          <div class="tool-card-icon"><i class="ti ti-settings" aria-hidden="true"></i></div>
           <h3 data-i18n="tool_torque_title">Motor Torku</h3>
           <p data-i18n="tool_torque_desc">Güç, devir ve tork arasındaki ilişkiyi hesaplayın. Kuvvet & yarıçap desteği.</p>
           <div class="tool-card-tags"><span>Tork</span><span>Güç</span><span>Devir</span><span>BG</span></div>
         </div>
+        <div class="tool-card" onclick="openTool('brushless')">
+          <div class="tool-card-icon"><i class="ti ti-bolt" aria-hidden="true"></i></div>
+          <h3 data-i18n="tool_brushless_title">Fırçasız Motor (BLDC)</h3>
+          <p data-i18n="tool_brushless_desc">KV değeri, gerilim ve akımdan devir, tork ve güç hesaplayın.</p>
+          <div class="tool-card-tags"><span>KV</span><span>Tork Sabiti</span><span>Elektriksel Hz</span></div>
+        </div>
         <div class="tool-card" onclick="openTool('inertia')">
-          <div class="tool-card-icon">📐</div>
+          <div class="tool-card-icon"><i class="ti ti-ruler-2" aria-hidden="true"></i></div>
           <h3 data-i18n="tool_inertia_title">Atalet Momenti</h3>
           <p data-i18n="tool_inertia_desc">Kesit atalet momenti ve mukavemet modülü hesabı.</p>
           <div class="tool-card-tags"><span>Ix</span><span>Iy</span><span>Wx</span><span>Kesit</span></div>
         </div>
         <div class="tool-card" onclick="openTool('beam')">
-          <div class="tool-card-icon">💪</div>
+          <div class="tool-card-icon"><i class="ti ti-arrows-vertical" aria-hidden="true"></i></div>
           <h3 data-i18n="tool_beam_title">Kiriş Analizi</h3>
           <p data-i18n="tool_beam_desc">Basit ve konsol kirişlerde gerilme ve sehim hesabı.</p>
           <div class="tool-card-tags"><span>Gerilme</span><span>Sehim</span><span>Moment</span></div>
         </div>
         <div class="tool-card" onclick="openTool('thermal')">
-          <div class="tool-card-icon">🌡️</div>
+          <div class="tool-card-icon"><i class="ti ti-temperature" aria-hidden="true"></i></div>
           <h3 data-i18n="tool_thermal_title">Isıl Genleşme</h3>
           <p data-i18n="tool_thermal_desc">Malzemenin sıcaklık değişimine bağlı boyutsal değişimi.</p>
           <div class="tool-card-tags"><span>ΔL</span><span>Sıcaklık</span><span>Gerilme</span></div>
         </div>
         <div class="tool-card" onclick="openTool('bolt')">
-          <div class="tool-card-icon">🔩</div>
+          <div class="tool-card-icon"><i class="ti ti-nut" aria-hidden="true"></i></div>
           <h3 data-i18n="tool_bolt_title">Vida & Cıvata</h3>
           <p data-i18n="tool_bolt_desc">Sıkma momenti, öngerme kuvveti ve güvenlik katsayısı.</p>
           <div class="tool-card-tags"><span>Moment</span><span>Öngerme</span><span>Güvenlik</span></div>
@@ -656,6 +663,38 @@
 
   </div>
 </div>
+
+    <!-- FIRÇASIZ MOTOR (BLDC) -->
+    <div id="panel-brushless" style="display:none;">
+      <div class="tool-back-bar"><button class="tool-back-btn" onclick="closeTool()"data-i18n="tool_back">← Araçlara Dön</button><span>Fırçasız Motor (BLDC) Hesaplayıcı</span></div>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="calc-field"><label class="calc-lbl">KV Değeri (rpm/V)</label><input class="calc-inp" type="number" id="bl-kv" value="300" min="1" oninput="calcBrushless()"></div>
+          <div class="calc-field"><label class="calc-lbl">Besleme Gerilimi U (V)</label><input class="calc-inp" type="number" id="bl-u" value="24" min="0" step="0.1" oninput="calcBrushless()"></div>
+          <div class="calc-field"><label class="calc-lbl">Motor Akımı I (A)</label><input class="calc-inp" type="number" id="bl-i" value="15" min="0" step="0.1" oninput="calcBrushless()"></div>
+          <div class="calc-field"><label class="calc-lbl">Kutup Çifti Sayısı (p)</label><input class="calc-inp" type="number" id="bl-p" value="7" min="1" step="1" oninput="calcBrushless()"></div>
+          <div class="calc-field"><label class="calc-lbl">Verimlilik η (%)</label><input class="calc-inp" type="number" id="bl-eff" value="85" min="1" max="100" oninput="calcBrushless()"></div>
+        </div>
+        <div class="calc-right">
+          <div class="calc-results">
+            <h4>Hesap Sonuçları</h4>
+            <div class="result-cards-grid">
+              <div class="result-card highlight"><span class="result-icon"><i class="ti ti-rotate-clockwise" aria-hidden="true"></i></span><div><p class="result-label">Yüksüz Devir n₀</p><p class="result-val" id="bl-r-n0">—</p></div></div>
+              <div class="result-card highlight"><span class="result-icon"><i class="ti ti-settings" aria-hidden="true"></i></span><div><p class="result-label">Tahmini Tork T</p><p class="result-val" id="bl-r-torque">—</p></div></div>
+              <div class="result-card"><span class="result-icon"><i class="ti ti-bolt" aria-hidden="true"></i></span><div><p class="result-label">Tork Sabiti Kt</p><p class="result-val" id="bl-r-kt">—</p></div></div>
+              <div class="result-card"><span class="result-icon"><i class="ti ti-wave-sine" aria-hidden="true"></i></span><div><p class="result-label">Elektriksel Frekans fe</p><p class="result-val" id="bl-r-fe">—</p></div></div>
+              <div class="result-card"><span class="result-icon"><i class="ti ti-gauge" aria-hidden="true"></i></span><div><p class="result-label">Mekanik Güç</p><p class="result-val" id="bl-r-pmek">—</p></div></div>
+              <div class="result-card"><span class="result-icon"><i class="ti ti-circle-check" aria-hidden="true"></i></span><div><p class="result-label">Çıkış Gücü (η dahil)</p><p class="result-val" id="bl-r-pout">—</p></div></div>
+            </div>
+            <div style="margin-top:14px;padding:12px;background:rgba(29,170,145,0.06);border-radius:8px;font-size:12px;color:rgba(255,255,255,0.4);line-height:1.7;">
+              <strong style="color:#85B7EB;">Formüller:</strong><br>
+              n₀ = KV × U &nbsp;|&nbsp; Kt (N·m/A) = 9.5488 / KV<br>
+              T = Kt × I &nbsp;|&nbsp; fe (Hz) = n₀ × p / 60 &nbsp;|&nbsp; P = T × ω
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- ATAlet MOMENTİ -->
     <div id="panel-inertia" style="display:none;">
