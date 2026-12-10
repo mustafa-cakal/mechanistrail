@@ -12,7 +12,7 @@
 <style>
 :root{
   --bg:#0a1628;--sur:#0f2040;--card:#132848;
-  --bdr:rgba(55,138,221,0.18);--blue:#378ADD;--bdim:rgba(55,138,221,0.12);
+  --bdr:rgba(29,170,145,0.18);--blue:#1DAA91;--bdim:rgba(29,170,145,0.12);
   --grn:#27AE60;--org:#E67E22;--red:#E74C3C;
   --txt:#e8f0fa;--mut:rgba(255,255,255,0.42);--r:12px;--sw:250px;
 }
@@ -20,7 +20,7 @@
 body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;}
 /* LOGIN */
 #ls{min-height:100vh;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 30% 50%,rgba(55,138,221,0.1) 0%,transparent 60%);}
+  background:radial-gradient(ellipse at 30% 50%,rgba(29,170,145,0.1) 0%,transparent 60%);}
 .lbox{background:var(--card);border:1px solid var(--bdr);border-radius:20px;
   padding:40px;width:360px;box-shadow:0 24px 64px rgba(0,0,0,.5);}
 .llogo{text-align:center;margin-bottom:28px;}
@@ -49,12 +49,12 @@ body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans
   border:none;color:rgba(255,255,255,.6);font-size:13px;cursor:pointer;transition:all .15s;
   display:flex;align-items:center;gap:8px;}
 .sbul button:hover{background:var(--bdim);color:#fff;}
-.sbul button.active{background:rgba(55,138,221,.2);color:#fff;font-weight:500;}
+.sbul button.active{background:rgba(29,170,145,.2);color:#fff;font-weight:500;}
 .sbcats{padding:0 8px;flex:1;}
 .cchip{display:flex;align-items:center;justify-content:space-between;
   padding:8px 10px;border-radius:8px;margin-bottom:2px;cursor:pointer;transition:background .15s;gap:6px;}
 .cchip:hover{background:var(--bdim);}
-.cchip.active{background:rgba(55,138,221,.2);}
+.cchip.active{background:rgba(29,170,145,.2);}
 .ccname{font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .ccnt{font-size:10px;background:var(--bdim);color:var(--blue);padding:2px 7px;border-radius:10px;flex-shrink:0;}
 .ccdel{background:none;border:none;color:var(--mut);cursor:pointer;font-size:14px;
@@ -114,13 +114,13 @@ td{padding:10px 14px;vertical-align:middle;}
 .tn small{display:block;color:var(--mut);font-size:11px;margin-top:2px;font-weight:400;}
 .ed{background:transparent;border:none;color:var(--txt);font-size:13px;
   width:100%;padding:4px 6px;border-radius:6px;transition:background .15s;outline:none;font-family:inherit;}
-.ed:focus{background:rgba(55,138,221,.15);}
+.ed:focus{background:rgba(29,170,145,.15);}
 .pi{width:90px;text-align:right;}
 .bdg{display:inline-block;padding:3px 9px;border-radius:10px;font-size:10px;font-weight:600;white-space:nowrap;}
 .bi{background:rgba(39,174,96,.18);color:#2ecc71;}
 .bo{background:rgba(230,126,34,.18);color:#f39c12;}
 .bs{background:rgba(231,76,60,.18);color:var(--red);}
-.bn{background:rgba(55,138,221,.15);color:var(--blue);}
+.bn{background:rgba(29,170,145,.15);color:var(--blue);}
 .bu{background:rgba(255,255,255,.08);color:var(--mut);}
 .br{background:rgba(155,89,182,.18);color:#9b59b6;}
 .tda{display:flex;gap:6px;white-space:nowrap;}
@@ -178,7 +178,7 @@ td{padding:10px 14px;vertical-align:middle;}
 .spec-del:hover{color:var(--red);}
 .add-spec-btn{padding:7px 14px;border-radius:8px;background:var(--bdim);border:0.5px solid var(--bdr);
   color:var(--blue);font-size:12px;cursor:pointer;transition:all .2s;}
-.add-spec-btn:hover{background:rgba(55,138,221,.25);}
+.add-spec-btn:hover{background:rgba(29,170,145,.25);}
 /* İLİŞKİLİ ÜRÜNLER */
 .rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:12px;}
 .rel-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;
@@ -330,17 +330,17 @@ td{padding:10px 14px;vertical-align:middle;}
         <!-- Yükleme Alanı -->
         <div style="background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;margin-bottom:16px">
           <h3 style="font-size:14px;font-weight:600;margin-bottom:14px">📥 Excel Dosyası Yükle</h3>
-          <div id="drop-zone" style="border:2px dashed rgba(55,138,221,0.3);border-radius:10px;padding:36px;text-align:center;cursor:pointer;transition:all .2s"
+          <div id="drop-zone" style="border:2px dashed rgba(29,170,145,0.3);border-radius:10px;padding:36px;text-align:center;cursor:pointer;transition:all .2s"
                onclick="document.getElementById('xlsx-input').click()"
-               ondragover="event.preventDefault();this.style.borderColor='#378ADD';this.style.background='rgba(55,138,221,0.08)'"
-               ondragleave="this.style.borderColor='rgba(55,138,221,0.3)';this.style.background=''"
+               ondragover="event.preventDefault();this.style.borderColor='#1DAA91';this.style.background='rgba(29,170,145,0.08)'"
+               ondragleave="this.style.borderColor='rgba(29,170,145,0.3)';this.style.background=''"
                ondrop="handleDrop(event)">
             <div style="font-size:36px;margin-bottom:10px">📁</div>
             <p style="font-size:14px;color:var(--txt);margin-bottom:4px">Excel dosyasını buraya sürükle veya tıkla</p>
             <p style="font-size:12px;color:var(--mut)">.xlsx veya .xls formatı • Mechanistrail şablonu</p>
             <input type="file" id="xlsx-input" accept=".xlsx,.xls" style="display:none" onchange="handleFile(this.files[0])">
           </div>
-          <div id="file-info" style="display:none;margin-top:12px;padding:12px;background:rgba(55,138,221,0.08);border-radius:8px;display:flex;align-items:center;gap:10px">
+          <div id="file-info" style="display:none;margin-top:12px;padding:12px;background:rgba(29,170,145,0.08);border-radius:8px;display:flex;align-items:center;gap:10px">
             <span style="font-size:18px">📄</span>
             <span id="file-name" style="font-size:13px;color:var(--txt);flex:1"></span>
             <span id="file-size" style="font-size:12px;color:var(--mut)"></span>
@@ -959,7 +959,7 @@ function downloadTemplate() {
 
 function handleDrop(e) {
   e.preventDefault();
-  document.getElementById('drop-zone').style.borderColor='rgba(55,138,221,0.3)';
+  document.getElementById('drop-zone').style.borderColor='rgba(29,170,145,0.3)';
   document.getElementById('drop-zone').style.background='';
   var f = e.dataTransfer.files[0];
   if (f) handleFile(f);
@@ -1071,7 +1071,7 @@ function renderPreview() {
   ['Durum','ID','Ürün Adı','Kategori','Fiyat','Stok','Kondisyon','Görsel','Datasheet','Özellik Sayısı'].forEach(function(h){
     var th = document.createElement('th');
     th.textContent = h;
-    th.style.cssText = 'background:#0f2040;padding:9px 10px;text-align:left;font-size:10px;font-weight:600;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;border-bottom:1px solid rgba(55,138,221,0.2)';
+    th.style.cssText = 'background:#0f2040;padding:9px 10px;text-align:left;font-size:10px;font-weight:600;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;border-bottom:1px solid rgba(29,170,145,0.2)';
     head.appendChild(th);
   });
 
@@ -1108,7 +1108,7 @@ function renderPreview() {
 }
 
 function stat(label, val, color) {
-  return '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(55,138,221,0.12);border-radius:8px;padding:12px 14px">'+
+  return '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(29,170,145,0.12);border-radius:8px;padding:12px 14px">'+
     '<p style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:4px">'+label+'</p>'+
     '<p style="font-size:22px;font-weight:700;color:'+color+'">'+val+'</p>'+
   '</div>';
