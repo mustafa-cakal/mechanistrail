@@ -170,6 +170,20 @@ body {
   position: relative;
   overflow: hidden;
 }
+.hero-train-watermark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 420px;
+  max-width: 55%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+@media (max-width: 760px) {
+  .hero-train-watermark { width: 280px; }
+}
 .hero-grid {
   position: absolute; inset: 0;
   background-image:
