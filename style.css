@@ -33,12 +33,21 @@ body {
   flex-shrink: 0;
   margin-right: 8px;
   order: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .nav-logo img {
   height: 42px;
   width: auto;
   cursor: pointer;
   display: block;
+}
+.nav-logo-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary, #fff);
+  white-space: nowrap;
 }
 
 /* Menü linkleri — logodan sonra, esnek genişler */
