@@ -134,7 +134,6 @@
       </div>
     </div>
     <button class="nav-btn" id="nb-templates" onclick="showPage('templates');closeMenu()" data-i18n="nav_tmpl"><i class="ti ti-file-text" aria-hidden="true"></i> Şablonlar</button>
-    <button class="nav-btn" id="nb-shop"      onclick="showPage('shop');closeMenu()"      data-i18n="nav_shop"><i class="ti ti-shopping-cart" aria-hidden="true"></i> Mağaza</button>
     <button class="nav-btn"        id="nb-projects"    onclick="showPage('projects');closeMenu()"     data-i18n="nav_proj">Projeler</button>
     <button class="nav-btn"        id="nb-about"       onclick="showPage('about');closeMenu()"        data-i18n="nav_about">Hakkımızda</button>
     <button class="nav-btn"        id="nb-contact"     onclick="showPage('contact');closeMenu()"      data-i18n="nav_contact">İletişim</button>
@@ -856,46 +855,6 @@
   </div>
 </div>
 
-<!-- =============================================
-<!-- =============================================
-     MAĞAZA SAYFASI
-     ============================================= -->
-<div class="page" id="page-shop">
-  <div class="page-inner">
-    <p class="sec-label" data-i18n="shop_label">Satılık Parçalar</p>
-    <p class="sec-title" data-i18n="shop_title">Elektronik & Mekanik Parça Kataloğu</p>
-    <p class="sec-sub" data-i18n="shop_desc">Stoktan veya hızlı tedarik ile. WhatsApp üzerinden sipariş ve fiyat pazarlığı yapabilirsiniz.</p>
-
-    <!-- Filtre & Arama -->
-    <div class="shop-toolbar">
-      <div class="shop-cats" id="shop-cats"></div>
-      <div class="shop-search-wrap">
-        <input class="shop-search" id="shop-search" type="text"
-               placeholder="Marka, model, ürün ara..." oninput="renderShop()">
-      </div>
-    </div>
-
-    <!-- Ürün ızgarası -->
-    <div class="shop-grid" id="shop-grid"></div>
-
-    <!-- Sonuç yok -->
-    <div class="shop-empty" id="shop-empty" style="display:none">
-      <p><i class="ti ti-search-off" aria-hidden="true"></i></p>
-      <p data-i18n="shop_noresult">Arama kriterinize uygun ürün bulunamadı.</p>
-    </div>
-
-    <!-- Özel talep -->
-    <div class="shop-custom">
-      <span style="font-size:22px"><i class="ti ti-tool" aria-hidden="true"></i></span>
-      <div>
-        <p style="font-weight:600;color:#fff;margin-bottom:3px;" data-i18n="shop_custom_title">Aradığınız parçayı bulamadınız mı?</p>
-        <p style="font-size:12px;color:rgba(255,255,255,0.45);" data-i18n="shop_custom_desc">Marka ve model numarasını gönderin, hızlı tedarik edelim.</p>
-      </div>
-      <a class="btn-blue" style="margin-left:auto;white-space:nowrap;text-decoration:none;"
-         href="https://wa.me/905444407618" target="_blank" data-i18n="shop_custom_btn">WhatsApp'tan Sor</a>
-    </div>
-  </div>
-</div>
 
 <!-- =============================================
      PROJELER SAYFASI

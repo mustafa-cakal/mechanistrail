@@ -1233,7 +1233,7 @@ function initRevealAnimations(){
 document.addEventListener('DOMContentLoaded', function() {
   renderProjects(); initSlider(); initGallery();
   initCounters(); initRevealAnimations();
-  var validPages = ['home','engineering','services','calc','templates','shop','projects','about','contact'];
+  var validPages = ['home','engineering','services','calc','templates','projects','about','contact'];
   var validTools = ['weight','converter','torque','inertia','beam','thermal','bolt'];
 
   /* URL hash varsa o sayfayı aç, yoksa ana sayfa */
